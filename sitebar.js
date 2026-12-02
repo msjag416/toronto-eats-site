@@ -10,12 +10,10 @@
 
     function openQR() { document.getElementById('qr-box').showModal(); }
 
-    // 1. Big badge and QR button under the title (skipped if the page already has them)
-    if (!header.querySelector('.lg-badge')) {
+    // 1. Small "QR code" button at the right of the slim header (skipped if the page already has one)
+    if (!header.querySelector('.qr-open')) {
         header.insertAdjacentHTML('beforeend',
-            '<a class="lg-badge" href="' + GOOGLE + '" target="_blank" rel="noopener" aria-label="Google Local Guide Level 7, see my Google reviews">' +
-            '<img src="/local-guide-level-7.png" width="520" height="328" alt="Google Local Guide Level 7 badge"></a>' +
-            '<button type="button" class="qr-open">Share this site · QR code</button>');
+            '<button type="button" class="qr-open" aria-label="Share this site with a QR code">QR code</button>');
     }
     header.querySelectorAll('.qr-open').forEach(function (b) { b.removeAttribute('onclick'); b.addEventListener('click', openQR); });
 

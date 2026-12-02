@@ -96,6 +96,21 @@ You can also run the builder yourself with `python build_review_pages.py`.
 * A handwritten note can sit on any card: `<span class="hand-note" aria-hidden="true">your note</span>` right after the card's `card-num`. Wilbur's has one now.
 * The 9.1M+ and 736 numbers count up when they scroll into view (small script near the copyright year).
 
+## Site clean-up (Dec 2, 2026)
+
+Done with the Gemini frontend design skill as the guide, on every page.
+
+* `site.css` now ends with a "DEC 2026 CLEAN-UP" block (after the 2026 LOOK block). It holds the slim header, the one-line menu (wraps on phones), labels in normal letters instead of spaced-out capitals, and three text sizes: `--text-heading`, `--text-body` (16px) and `--text-sm` (14px). Nothing is smaller than 13px. Delete that block to undo it. Every page links `/site.css?v=20261202`.
+* The top strip of stats, the tagline and the big Local Guide badge were removed from every header (homepage, `archive.html`, `thanks.html` and the template in `build_review_pages.py`). The header is one slim row: logo, name, "QR code" button.
+* `sitebar.js` (v3) now only adds the small "QR code" button when a header doesn't have one. It no longer adds the big badge.
+* `index.html` has `<body class="home">` and a `<style id="home-dec2026">` block right after the `site.css` link with the homepage-only parts (headline size, Google line, review cards). Every rule in it starts with `.home`. Delete that block to go back to the Nov 26 homepage cards.
+* Visitor-facing wording says "rating", not "score" (FAQ answers, hosted-visit note, page descriptions, "each rated out of 5"). Class and code names like `score-n` are unchanged. JoAnne's own review text is never changed.
+* Review cards: no 01, 02 number tags, the dish label sits under the photo instead of on it, and the date/category line is normal text instead of spaced-out capitals. The markup of the cards did not change, so new cards are added exactly as before.
+* Text sizes below the headline: one heading size, 16px body, 14px small. Nothing under 13px. Two fonts only (Bricolage Grotesque and Inter); the handwriting font (Caveat) is no longer loaded on the homepage, and the handwritten note uses the heading font.
+* The Local Guide badge above "Who writes these reviews?" is now a plain line under the roles (`.about-guide`).
+* Contact form labels are in sentence case ("Full name", "Submit inquiry").
+* Right under the headline, `.hero-proof` shows the Local Guide star, "Level 7 Google Local Guide", "360 written reviews · 9.1M+ views on Google Maps" and a "Read my Google reviews →" button. Both link to her Google Maps profile (maps.app.goo.gl/w3JyVs56oL8oc73r7). **When the review count changes, update the 360 here too.**
+
 ## Logo and icons
 
 * `toronto-eats-logo.png` is the site logo Google reads (Organization logo).
@@ -110,10 +125,10 @@ The form on the homepage and More Reviews sends to **Web3Forms** first (access k
 
 ## Editorial policy wording (updated Nov 11, 2026)
 
-The site says "Independent", "No paid reviews" and "No one can buy a score". It does not say every visit is self-funded, because
+The site says "Independent" and "No paid reviews". JoAnne asked (Dec 2, 2026) that it never say "No one can buy a score", and that visitor-facing wording say "rating", not "score". It does not say every visit is self-funded, because
 JoAnne accepts invitations to previews and openings. The wording lives in `index.html` (policy quote,
 About section, top bar, footer), `archive.html`, `thanks.html`, and the templates in `build_review_pages.py`.
 
 To mark an invited visit, add `"hosted": true` to that review's entry in the `const reviews` list in
-`archive.html`. Its review page then shows "Hosted visit: the venue invited me. The score is my own."
+`archive.html`. Its review page then shows "Hosted visit: the venue invited me. The rating is my own."
 Every other review page shows "Independent review. No payment accepted."

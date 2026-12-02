@@ -594,3 +594,48 @@ h1 em, h2 em, h3 em, .h1-sub, .inquiry h2 .u, .chips-h em { font-style: normal !
 .quote q { font-style: normal; font-weight: 700; }
 .text p:first-child::first-letter { color: var(--accent-bright); }
 .stats b { color: var(--accent); }
+
+/* ════════════════════════════════════════════════════════════
+   DEC 2026 CLEAN-UP (Dec 2, 2026). Every page. Overrides the styles above.
+   Follows the design skill: slim header with the menu on one line,
+   2 fonts, one heading size, one body size and one small size,
+   no ALL CAPS labels, nothing smaller than 13px.
+   To undo, delete everything below this box.
+   ════════════════════════════════════════════════════════════ */
+:root { --text-heading: clamp(22px, 2vw, 28px); --text-body: 16px; --text-sm: 14px; }
+
+/* Slim header: logo + name on the left, QR on the right, menu on one line below */
+.site-header { display: flex; align-items: center; justify-content: space-between; gap: 12px 20px;
+    max-width: 1240px; width: 100%; margin: 0 auto; padding: 14px 20px; text-align: left; }
+.logo { font-size: clamp(22px, 2.6vw, 32px); gap: 12px; }
+.logo .logo-mark { width: 52px; height: 52px; }
+.site-header .qr-open { margin: 0; flex-shrink: 0; font-size: var(--text-sm); padding: 7px 14px; }
+.site-nav { flex-wrap: nowrap; justify-content: safe center; overflow-x: auto; scrollbar-width: none;
+    white-space: nowrap; gap: 28px; padding: 12px 20px; font-size: 15px; letter-spacing: 0; text-transform: none; }
+.site-nav::-webkit-scrollbar { display: none; }
+.sb-links a { font-size: 15px; letter-spacing: 0; text-transform: none; }
+.sb-qr { font-size: 13px; }
+@media (max-width: 640px) {
+    .site-nav { flex-wrap: wrap; justify-content: center; overflow: visible; white-space: normal; gap: 8px 20px; font-size: 15px; }
+    .logo .logo-mark { width: 52px; height: 52px; }
+    .sb-badge { font-size: 13px; }
+}
+
+/* Labels in normal letters, not spaced-out capitals */
+.kick, .acard-head, .rcard .rmeta, .review .rmeta, .about-roles, .quote .attr, .inquiry .num, .thanks-num {
+    font-size: var(--text-sm); letter-spacing: 0; text-transform: none; }
+.acard-head, .rcard .rmeta, .review .rmeta { font-weight: 500; }
+.acard-head .pill, .rcard .rmeta .pill, .review .rmeta .pill { font-weight: 700; }
+
+/* Small text: nothing under 14px */
+.crumbs, .badge, .sec-head .sub, .sec-head .meta, .acard .foot, .acard .where, .acard .scorebar, .rcard .more,
+.stats, .result-count, .hood-card span, .hood-card small, .chips a, .chips.small a, .catstats .side,
+.col-meta, .verdict .label, .form .counter, .trust .side, .city small, .about .avatar .caption, .byline { font-size: var(--text-sm); }
+.crumbs { letter-spacing: 0; }
+
+/* One heading size below the big page title */
+.sec-head h2, .about h2, .inquiry h2, .related h2, .group h2, .rcard h3, .acard h3, .hood-card b,
+.thanks-card h3, .trust .big, .catstats .big, .city b { font-size: var(--text-heading); }
+.sec-head h2, .about h2, .inquiry h2, .related h2, .group h2 { font-weight: 800; }
+.chips-h, .faq summary { font-size: var(--text-body); font-weight: 800; }
+.form label, .who legend, .who .sub-legend, .faq-a { font-size: var(--text-body); letter-spacing: 0; }

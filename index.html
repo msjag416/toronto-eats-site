@@ -102,7 +102,7 @@
       "url": "https://torontoeatsandreviews.com/",
       "logo": { "@type": "ImageObject", "url": "https://torontoeatsandreviews.com/toronto-eats-logo.png", "width": 512, "height": 512 },
       "founder": { "@id": "https://torontoeatsandreviews.com/#person" },
-      "description": "Independent review publication covering Toronto restaurants, hotels, medical and wellness clinics, gyms, shops, attractions, and local services. No paid reviews. No one can buy a score.",
+      "description": "Independent review publication covering Toronto restaurants, hotels, medical and wellness clinics, gyms, shops, attractions, and local services. No paid reviews.",
       "sameAs": [
         "https://maps.app.goo.gl/w3JyVs56oL8oc73r7",
         "https://instagram.com/chowhoundgta"
@@ -333,26 +333,77 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Caveat:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/site.css?v=20261126">
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/site.css?v=20261202">
+    <style id="home-dec2026">
+    /* HOMEPAGE CLEAN-UP (Dec 2, 2026). Homepage only (body class="home").
+       The shared header, text sizes and labels live in site.css (DEC 2026 CLEAN-UP).
+       This block holds the homepage-only parts: headline, Google line, review cards.
+       To undo, delete this <style> block. */
+
+    /* Headline: still big, a little smaller so the first review shows sooner */
+    .home .hero-h { font-size: clamp(40px, 8vw, 112px); margin: 8px 0 16px; }
+
+    /* Google Local Guide proof and link, right under the headline */
+    .home .hero-proof { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin: 22px 0 8px; }
+    .home .hp-guide { display: flex; align-items: center; gap: 14px; }
+    .home .hp-guide img { width: 56px; height: 56px; flex-shrink: 0; }
+    .home .hp-guide b { display: block; font: 800 clamp(20px, 2.2vw, 26px)/1.15 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+    .home .hp-stats { display: block; font-size: var(--text-body); color: var(--ink-2); margin-top: 2px; }
+    .home .hp-btn { font-size: var(--text-body); padding: 14px 22px; }
+    .home .hp-guide:hover b { color: var(--accent); }
+
+    /* Review cards: no number tags, dish name under the photo, plain labels */
+    .home .verdicts .card-num { display: none; }
+    .home .verdicts .card .thumb, .home .verdicts .card:first-child .thumb { display: flex; flex-direction: column; aspect-ratio: auto; overflow: visible; }
+    .home .verdicts .thumb img { aspect-ratio: 4 / 3; height: auto; flex: none; }
+    .home .verdicts .card:first-child .thumb img { aspect-ratio: 3 / 2; }
+    .home .verdicts .card:hover .thumb img { transform: none; }
+    .home .verdicts .cap { position: static; order: 2; background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+        padding: 12px 20px 0; border-radius: 0; font-size: var(--text-sm); font-weight: 500; color: var(--muted); }
+    .home .verdicts .head { font-size: var(--text-sm); font-weight: 500; letter-spacing: 0; text-transform: none; }
+    .home .verdicts .head .pill { font-weight: 700; }
+    .home .verdicts .card:first-child .head::before { content: none; }
+    .home .verdicts h3, .home .verdicts .card:first-child h3 { font-size: var(--text-heading); line-height: 1.12; }
+    .home .verdicts .card:first-child h3 { font-weight: 800; }
+    .home .verdicts .where, .home .verdicts .score-out, .home .verdicts .score-label,
+    .home .verdicts .foot { font-size: var(--text-sm); }
+    .home .verdicts .body > p, .home .verdicts .card:first-child .body > p { font-size: var(--text-body); }
+    .home .verdicts .foot { flex-wrap: wrap; }
+    .home .verdicts .foot > * { white-space: nowrap; }
+    .home .hand-note { font: 800 var(--text-heading)/1.1 var(--serif); letter-spacing: -0.02em; }
+    @media (min-width: 961px) {
+        .home .verdicts .card:first-child .thumb { flex: 1 1 auto; min-height: 0; }
+        .home .verdicts .card:first-child .thumb img { aspect-ratio: auto; flex: 1 1 auto; min-height: 380px; height: auto; }
+        .home .verdicts .card:nth-child(6) .thumb img, .home .verdicts .card:nth-child(7) .thumb img { aspect-ratio: auto; flex: 1; min-height: 0; height: 100%; }
+        .home .verdicts .card:nth-child(6) .cap, .home .verdicts .card:nth-child(7) .cap { padding: 10px 16px 14px; }
+    }
+
+    @media (max-width: 640px) {
+        .home .hand-note { font-size: var(--text-body); }
+    }
+    .home .sec-head h2, .home .about h2, .home .inquiry h2 { font-weight: 800; }
+
+    /* Section headings and text: one heading size, one body size, one small size */
+    .home .sec-head h2, .home .about h2, .home .inquiry h2, .home .quote q, .home .city b,
+    .home .trust .big, .home .verdicts .score-n { font-size: var(--text-heading); }
+    .home .sec-head .sub, .home .sec-head .meta, .home .city small, .home .chips a, .home .trust .side,
+    .home .form .counter, .home .col-meta { font-size: var(--text-sm); }
+    .home .chips-h { font-size: var(--text-body); font-weight: 800; }
+    .home .about .lede, .home .about-name, .home .inquiry .heading p, .home .form label,
+    .home .who legend, .home .who .sub-legend { font-size: var(--text-body); }
+    .home .quote .attr, .home .about-roles { font-size: var(--text-sm); letter-spacing: 0; text-transform: none; }
+    .home .about-guide { font-size: var(--text-sm); color: var(--ink-2); margin: 0 0 16px; }
+    .home .about-guide b { color: var(--ink); }
+    </style>
     <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
-<body>
-
-    <!-- ═══ TOP BAR (review count lives here) ═══ -->
-    <div class="topbar" role="complementary" aria-label="Credentials">
-        <span>9,135,002 photo views</span>
-        <span>Level 7 Local Guide</span>
-        <span>360 verified reviews</span>
-        <span>No paid reviews</span>
-    </div>
+<body class="home">
 
     <!-- ═══ HEADER ═══ -->
     <header class="site-header">
         <a href="/" class="logo" aria-label="Toronto Eats and Reviews home"><img class="logo-mark" src="/icon-512.png" width="112" height="112" alt="Toronto Eats and Reviews logo"><span class="logo-text">Toronto Eats and Reviews<span class="dot">.</span></span></a>
-        <div class="tagline">Restaurant, bar &amp; venue reviews by MsJAG · Toronto · Grand Cayman · Canada</div>
-        <a class="lg-badge" href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener" aria-label="Google Local Guide Level 7, see my Google reviews"><img src="/local-guide-level-7.png" width="520" height="328" alt="Google Local Guide Level 7 badge"></a>
-        <button type="button" class="qr-open">Share this site · QR code</button>
+        <button type="button" class="qr-open" aria-label="Share this site with a QR code">QR code</button>
     </header>
     <nav class="site-nav" aria-label="Primary">
         <a href="/toronto/restaurants/">Restaurants</a>
@@ -367,14 +418,21 @@
 
     <main>
         <h1 class="hero-h">Where to eat in<br><span class="hero-city">Toronto.</span></h1>
-        <p class="hero-sub">Independent restaurant, bar and venue reviews from Toronto, Grand Cayman and across Canada, by a Level 7 Google Local Guide. Every score is out of 5, and no one can buy one.</p>
+        <p class="hero-sub">Independent restaurant, bar and venue reviews from Toronto, Grand Cayman and across Canada.</p>
+        <div class="hero-proof">
+            <a class="hp-guide" href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener">
+                <img src="/local-guide-star.png" width="56" height="56" alt="Google Local Guide star">
+                <span><b>Level 7 Google Local Guide</b><span class="hp-stats">360 written reviews · 9.1M+ views on Google Maps</span></span>
+            </a>
+            <a class="btn hp-btn" href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener">Read my Google reviews →</a>
+        </div>
 
         <!-- ═══ LATEST REVIEWS (the 7 newest — add new cards at the top) ═══ -->
         <section id="reviews" class="sec" aria-labelledby="verdicts-h">
             <div class="sec-head">
                 <div>
                     <h2 id="verdicts-h">Latest <em>reviews.</em></h2>
-                    <p class="sub">My newest visits, each scored out of 5.</p>
+                    <p class="sub">My newest visits, each rated out of 5.</p>
                 </div>
                 <div class="meta">
                     7 of 360<br>
@@ -625,20 +683,17 @@
 
         <!-- ═══ EDITORIAL POLICY ═══ -->
         <section class="quote" aria-label="Editorial policy">
-            <q>No paid reviews. No affiliate codes. No one can buy a score. Invitations to previews and openings are welcome, and any hosted visit is labelled on the review.</q>
+            <q>No paid reviews. No affiliate codes. Invitations to previews and openings are welcome, and any hosted visit is labelled on the review.</q>
             <div class="attr">MsJAG · Editorial Policy · Since 2016</div>
         </section>
 
         <!-- ═══ ABOUT ═══ -->
         <section class="sec about" id="about" aria-labelledby="about-h">
             <div>
-                <div class="guide-badge" aria-label="Google Local Guide Level 7, 13,596 points">
-                    <span class="gb-star" aria-hidden="true">★</span>
-                    <span><b>Google Local Guide · Level 7</b><small>13,596 points · 9.1M+ photo views</small></span>
-                </div>
                 <h2 id="about-h">Who writes <em>these reviews?</em></h2>
                 <p class="about-name">JoAnne Gomez <span>(MsJAG)</span></p>
                 <p class="about-roles">Author · Healthcare Consultant · Founder, ProRN Inc.</p>
+                <p class="about-guide"><b>Google Local Guide, Level 7</b> · 13,596 points · 9.1M+ photo views</p>
                 <p class="lede">I'm a Registered Nurse with more than 27 years of experience in trauma-neuro and medical-surgical critical care. I'm the author of two books, <a href="https://www.amazon.com/dp/B0F1L3KFLY" target="_blank" rel="noopener"><em>Burnout to Balance: Your 8-Step Guide to Thriving in a Messy Workplace</em></a> and <a href="https://www.amazon.com/dp/B0DTFMFZTT" target="_blank" rel="noopener"><em>Stronger Than You Think: A Guide for Teens Overcoming Anxiety and Childhood Trauma</em></a>. You can find both books at <a href="https://burnouttobalanceguide.com" target="_blank" rel="noopener">burnouttobalanceguide.com</a>.</p>
                 <p class="lede">I also review restaurants, bars, hotels and local businesses in Toronto, Grand Cayman and across Canada. As a Level 7 Google Local Guide, my <strong>736 published venue photos have earned 9,135,002 verified views on Google Maps</strong>. I accept no payment for reviews, and my verdicts focus on service, quality, consistency and value.</p>
                 <div class="actions">
@@ -668,7 +723,7 @@
         <section class="inquiry" id="contact">
             <div class="inquiry-inner">
                 <div class="heading">
-                    <h2>Media &amp; <span class="u"><span>partnership</span></span><br>requests.</h2>
+                    <h2>Media &amp; <span class="u"><span>partnership</span></span> requests.</h2>
                     <p>MsJAG provides professional, independent media coverage for Toronto venues and global travel destinations. Organizers and brands interested in high-authority reviews or event presence can submit formal inquiries below.</p>
                 </div>
 
@@ -697,28 +752,28 @@
                     </fieldset>
 
                     <div class="f">
-                        <label for="f-name">Full Name</label>
+                        <label for="f-name">Full name</label>
                         <input type="text" id="f-name" name="name" required>
                     </div>
                     <div class="f">
-                        <label for="f-venue">Venue / Organization</label>
+                        <label for="f-venue">Venue / organization</label>
                         <input type="text" id="f-venue" name="venue" required>
                     </div>
                     <div class="f full">
-                        <label for="f-type">Inquiry Type</label>
+                        <label for="f-type">Inquiry type</label>
                         <input type="text" id="f-type" name="subject_type" placeholder="Event · Review Request · Other" required>
                     </div>
                     <div class="f full">
-                        <label for="f-email">Email Address</label>
+                        <label for="f-email">Email address</label>
                         <input type="email" id="f-email" name="email" required>
                     </div>
                     <div class="f full">
-                        <label for="f-msg">Inquiry Details</label>
+                        <label for="f-msg">Inquiry details</label>
                         <textarea id="f-msg" name="message" rows="6" required maxlength="250"></textarea>
                         <div class="counter"><span id="charCount">0</span> / 250</div>
                     </div>
                     <div class="f full human-check"><div class="cf-turnstile" data-sitekey="0x4AAAAAAFz-2djdVFltrrzC" data-theme="light" data-size="flexible" data-appearance="interaction-only"></div></div>
-                    <button type="submit">Submit Inquiry →</button>
+                    <button type="submit">Submit inquiry →</button>
                 </form>
 
                 <div id="inquiry-thanks" class="thanks-card" style="display:none;" role="status" aria-live="polite">
@@ -959,6 +1014,6 @@
         }
     </script>
 
-    <script src="/sitebar.js?v=2" defer></script>
+    <script src="/sitebar.js?v=3" defer></script>
 </body>
 </html>

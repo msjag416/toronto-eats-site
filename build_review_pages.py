@@ -83,7 +83,7 @@ HOOD_INTROS = {
         "We live in Liberty Village, so these places are close to home for us. I've reviewed {dining} restaurants "
         "and {night} bars and clubs here, from Wilbur's Taco Shop on Atlantic Ave to Matt's Burger Lab on Queen Street, "
         "plus the grocery stores and shops we use. Some earned an Editor's Pick, and some, like Burger Drops, I'd tell "
-        "you to skip. Most reviews have the date I went and what we ordered, and every one has my score out of 5, the "
+        "you to skip. Most reviews have the date I went and what we ordered, and every one has my rating out of 5, the "
         "address and a directions link. This page also covers Parkdale and the west end of King and Queen."),
 }
 
@@ -508,15 +508,12 @@ def page(title, description, canonical, body, schemas, og_image=None, geo=("CA-O
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="/site.css?v=20261126">
+    <link rel="stylesheet" href="/site.css?v=20261202">
 </head>
 <body>
-    <div class="topbar"><span>Level 7 Google Local Guide</span><span>Independent</span><span>No paid reviews</span></div>
     <header class="site-header">
         <a href="/" class="logo" aria-label="Toronto Eats and Reviews home"><img class="logo-mark" src="/icon-512.png" width="112" height="112" alt="Toronto Eats and Reviews logo"><span class="logo-text">Toronto Eats and Reviews<span class="dot">.</span></span></a>
-        <div class="tagline">Restaurant, bar &amp; venue reviews by MsJAG · Toronto · Grand Cayman · Canada</div>
-        <a class="lg-badge" href="{GOOGLE_PROFILE}" target="_blank" rel="noopener" aria-label="Google Local Guide Level 7, see my Google reviews"><img src="/local-guide-level-7.png" width="520" height="328" alt="Google Local Guide Level 7 badge"></a>
-        <button type="button" class="qr-open">Share this site · QR code</button>
+        <button type="button" class="qr-open" aria-label="Share this site with a QR code">QR code</button>
     </header>
     <nav class="site-nav" aria-label="Primary">
         <a href="/">Home</a>
@@ -539,7 +536,7 @@ def page(title, description, canonical, body, schemas, og_image=None, geo=("CA-O
         </div>
     </footer>
     <script>document.getElementById('copyrightYear').textContent = new Date().getFullYear();</script>
-    <script src="/sitebar.js?v=2" defer></script>
+    <script src="/sitebar.js?v=3" defer></script>
 </body>
 </html>
 """
@@ -701,7 +698,7 @@ def build_review_page(r, all_reviews):
 {photo_html}            <div class="text">
 {body_text}
             </div>
-{tag_line}            <p class="byline">Reviewed by <a href="/">MsJAG</a>, Level 7 Google Local Guide. {"Hosted visit: the venue invited me. The score is my own." if r.get("hosted") else "Independent review. No payment accepted."}</p>
+{tag_line}            <p class="byline">Reviewed by <a href="/">MsJAG</a>, Level 7 Google Local Guide. {"Hosted visit: the venue invited me. The rating is my own." if r.get("hosted") else "Independent review. No payment accepted."}</p>
             <div class="actions">
                 {f'<a class="btn" href="{maps_url}" target="_blank" rel="noopener">Get directions</a>' if address_line else ''}
                 <a class="btn ghost" href="/archive.html">All {len(all_reviews)} reviews</a>
@@ -1021,11 +1018,11 @@ def main():
          "The latest 5-star restaurant reviews are " + ", ".join(f'<a href="{r["url"]}">{E(r["name"])}</a>' for r in picks5) + '. See the full ranked list on the <a href="/toronto/best-restaurants/">best restaurants in Toronto</a> page.',
          "The latest 5-star restaurant reviews are " + ", ".join(r["name"] for r in picks5) + ". The full ranked list is on the best restaurants in Toronto page."),
         ("How are places rated?",
-         "Every review gets a score out of 5: <b>5 is an Editor's Pick</b>, 4 is Recommended, 3 is Mixed, 2 is Not Recommended and 1 is Avoid. The score covers service, food or product quality, consistency and value.",
-         "Every review gets a score out of 5: 5 is an Editor's Pick, 4 is Recommended, 3 is Mixed, 2 is Not Recommended and 1 is Avoid. The score covers service, food or product quality, consistency and value."),
+         "Every review gets a rating out of 5: <b>5 is an Editor's Pick</b>, 4 is Recommended, 3 is Mixed, 2 is Not Recommended and 1 is Avoid. The rating covers service, food or product quality, consistency and value.",
+         "Every review gets a rating out of 5: 5 is an Editor's Pick, 4 is Recommended, 3 is Mixed, 2 is Not Recommended and 1 is Avoid. The rating covers service, food or product quality, consistency and value."),
         ("Are any of these Toronto reviews sponsored?",
-         "No. Businesses can't pay for a review or change a score. There are no affiliate links. Invitations to previews and openings are accepted, and any hosted visit is labelled on the review.",
-         "No. Businesses can't pay for a review or change a score. There are no affiliate links. Invitations to previews and openings are accepted, and any hosted visit is labelled on the review."),
+         "No. Businesses can't pay for a review. There are no affiliate links. Invitations to previews and openings are accepted, and any hosted visit is labelled on the review.",
+         "No. Businesses can't pay for a review. There are no affiliate links. Invitations to previews and openings are accepted, and any hosted visit is labelled on the review."),
         ("Who writes these reviews?",
          'MsJAG (JoAnne Gomez), a Level 7 Google Local Guide based in Toronto whose venue photos have more than 9 million views on Google Maps. <a href="/#about">Read more about the reviewer</a>.',
          "MsJAG (JoAnne Gomez), a Level 7 Google Local Guide based in Toronto whose venue photos have more than 9 million views on Google Maps."),
@@ -1090,7 +1087,7 @@ def main():
             picks_heading=f"Editor's Picks in {v['name']}" if any(x["rating"] == 5 for x in food) else None,
             picks_items=food,
             extra_end=chips(other_hoods, "Nearby <em>neighbourhoods.</em>"),
-            description=snippet(f"{v['name']} restaurants and bars reviewed by MsJAG, a Level 7 Google Local Guide: {len(items)} reviews with scores, addresses and directions.", 158))
+            description=snippet(f"{v['name']} restaurants and bars reviewed by MsJAG, a Level 7 Google Local Guide: {len(items)} reviews with ratings, addresses and directions.", 158))
         write(url, out)
         sitemap.append((SITE + url, newest_iso(items), "weekly", "0.8"))
 
@@ -1105,7 +1102,7 @@ def main():
             "Every review is from my own visit or order, and each one has the address and a directions link. I'm MsJAG, a Level 7 Google Local Guide.",
             group, tor_trail + [(label, None)], ranked=True,
             extra_end=chips(others, "More Toronto <em>cuisines.</em>"),
-            description=snippet(f"The best {label} in Toronto, from {len(group)} reviews by MsJAG, a Level 7 Google Local Guide. Editor's Picks first, with scores, addresses and directions.", 158))
+            description=snippet(f"The best {label} in Toronto, from {len(group)} reviews by MsJAG, a Level 7 Google Local Guide. Editor's Picks first, with ratings, addresses and directions.", 158))
         write(url, out)
         sitemap.append((SITE + url, newest_iso(group), "weekly", "0.7"))
 
