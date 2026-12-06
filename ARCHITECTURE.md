@@ -132,3 +132,12 @@ About section, top bar, footer), `archive.html`, `thanks.html`, and the template
 To mark an invited visit, add `"hosted": true` to that review's entry in the `const reviews` list in
 `archive.html`. Its review page then shows "Hosted visit: the venue invited me. The rating is my own."
 Every other review page shows "Independent review. No payment accepted."
+
+## Review videos (Dec 6, 2026)
+
+* A review can have a video on its own review page (not on the homepage or More Reviews). Add `"video": "/videos/<name>.mp4"` to that review's entry in the `const reviews` list in `archive.html`.
+* Videos live in `videos/`. Shrink them first to about 3 to 5 MB (1280px wide, H.264, "faststart") so they work on phones.
+* A `.jpg` with the same name next to the video (for example `videos/<name>.jpg`) is used as its cover. Without one, the review photo is the cover.
+* The video only downloads when someone taps play (`preload="none"`), so the page loads as fast as before.
+* The builder also adds a `VideoObject` block for Google on that review page.
+* First one: Mozy's Charcoal.

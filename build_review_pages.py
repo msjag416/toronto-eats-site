@@ -682,6 +682,16 @@ def build_review_page(r, all_reviews):
     if r["photo"]:
         src, w, h = r["hero"] if r["hero"] else (r["photo"], 1200, 800)
         photo_html = f"""        <figure class="hero-photo"><img src="{E(src)}" alt="{E(r['name'])}, {E(where_short)}, photo by MsJAG" width="{w}" height="{h}" loading="eager" fetchpriority="high" decoding="async"></figure>\n"""
+    # Optional video: add "video": "/videos/name.mp4" to the review in archive.html.
+    # preload="none" means it only downloads when someone taps play, so the page stays fast.
+    if r.get("video"):
+        # Cover image: a .jpg with the same name next to the video, if there is one
+        cover = r["video"].rsplit(".", 1)[0] + ".jpg"
+        if os.path.exists(os.path.join(ROOT, cover.lstrip("/"))):
+            poster = f' poster="{E(cover)}"'
+        else:
+            poster = f' poster="{E(r["hero"][0] if r["hero"] else r["photo"])}"' if r["photo"] else ""
+        photo_html += f"""        <figure class="review-video" style="margin:0 0 28px"><video style="display:block;width:100%;max-height:560px;border-radius:4px;background:#F0EEE9" controls playsinline preload="none"{poster} aria-label="Video of {E(r['name'])} by MsJAG"><source src="{E(r['video'])}" type="video/mp4"></video></figure>\n"""
 
     when_text = r["when"].strftime("%B %d, %Y").replace(" 0", " ") if r["when"] else E(r.get("date", ""))
     address_line = location_line(p)
@@ -754,8 +764,18 @@ def build_review_page(r, all_reviews):
         geo = ("CA", p["city"] or "Canada")
     else:
         geo = (p["country"] or "", p["city"] or p["country_name"] or "")
-    html_out = page(title, desc, r["url"], body,
-                    [review_schema, crumbs_schema(trail, r["url"])], og_image=r["photo"], geo=geo)
+    schemas = [review_schema, crumbs_schema(trail, r["url"])]
+    if r.get("video") and r["photo"] and r["iso"]:
+        schemas.append({
+            "@context": "https://schema.org",
+            "@type": "VideoObject",
+            "name": f"{r['name']} food video",
+            "description": f"Food from {r['name']}, {where_short}, filmed by MsJAG for her review.",
+            "thumbnailUrl": r["photo"],
+            "contentUrl": SITE + r["video"],
+            "uploadDate": r["iso"],
+        })
+    html_out = page(title, desc, r["url"], body, schemas, og_image=r["photo"], geo=geo)
     return html_out
 
 
