@@ -141,3 +141,12 @@ Every other review page shows "Independent review. No payment accepted."
 * The video only downloads when someone taps play (`preload="none"`), so the page loads as fast as before.
 * The builder also adds a `VideoObject` block for Google on that review page.
 * First one: Mozy's Charcoal.
+
+## Food photo colour rule (Dec 6, 2026)
+
+JoAnne's standing rule: every food photo on the homepage has to match the others in colour temperature, brightness and lighting. Mozy's Charcoal and Matt's Burger Lab are the look to match: clean whites, bright, crisp, strong food colour.
+
+* Before adding any new food photo, run `python tools/match_food_photo.py new.jpg new.jpg` (add a higher brightness like `1.2` for dim photos), then look at it next to the other homepage photos.
+* Wilbur's, Scaddabush and North of Brooklyn were corrected this way on Dec 6, 2026.
+* Nightlife and venue photos (stage lights, bars) keep their own mood lighting. The rule is for food photos.
+* After replacing a photo, delete its copies in `thumbs/` and `hero/` and run the builder, so the small copies get remade from the new photo.
