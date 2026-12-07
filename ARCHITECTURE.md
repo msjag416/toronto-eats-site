@@ -147,6 +147,6 @@ Every other review page shows "Independent review. No payment accepted."
 JoAnne's standing rule: every food photo on the homepage has to match the others in colour temperature, brightness and lighting. Mozy's Charcoal and Matt's Burger Lab are the look to match: clean whites, bright, crisp, strong food colour.
 
 * Before adding any new food photo, run `python tools/match_food_photo.py new.jpg new.jpg` (add a higher brightness like `1.2` for dim photos), then look at it next to the other homepage photos.
-* Wilbur's, Scaddabush and North of Brooklyn were corrected this way on Dec 6, 2026.
-* Nightlife and venue photos (stage lights, bars) keep their own mood lighting. The rule is for food photos.
+* Wilbur's, Scaddabush and North of Brooklyn were corrected this way on Dec 6, 2026. Later that day JoAnne asked for every homepage photo to be corrected, so The Dixon, Mango Tree, Reservoir Lounge and Starfish Point were done too (venue photos get a lighter touch that keeps their mood lighting).
+* Every photo on the homepage gets matched. Nightlife and venue photos (stage lights, bars) get a lighter touch: brighten and clean them up, but keep their mood lighting.
 * After replacing a photo, delete its copies in `thumbs/` and `hero/` and run the builder, so the small copies get remade from the new photo.
