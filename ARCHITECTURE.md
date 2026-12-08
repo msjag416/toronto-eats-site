@@ -150,3 +150,11 @@ JoAnne's standing rule: every food photo on the homepage has to match the others
 * Wilbur's, Scaddabush and North of Brooklyn were corrected this way on Dec 6, 2026. Later that day JoAnne asked for every homepage photo to be corrected, so The Dixon, Mango Tree, Reservoir Lounge and Starfish Point were done too (venue photos get a lighter touch that keeps their mood lighting).
 * Every photo on the homepage gets matched. Nightlife and venue photos (stage lights, bars) get a lighter touch: brighten and clean them up, but keep their mood lighting.
 * After replacing a photo, delete its copies in `thumbs/` and `hero/` and run the builder, so the small copies get remade from the new photo.
+
+## Holiday video (Dec 8, 2026)
+
+* JoAnne's Santa video plays on the homepage under the Local Guide line and above "Latest reviews", with the caption "Santa gives the cookie a 5/5". It plays on its own, with no sound, on a loop.
+* It sits between the `<!-- HOLIDAY-VIDEO:START -->` and `<!-- HOLIDAY-VIDEO:END -->` comments in `index.html`. Its style lines start with `.home .holiday-video` in the `home-dec2026` style block.
+* Files in `/holiday/`: `santa-480.mp4` (phones, 1.5 MB), `santa-720.mp4` (most computers, 2.9 MB), `santa-1080.mp4` (sharp screens, 5.3 MB) and `santa-poster.webp` (the still shown until the video starts). Her original file was 24 MB.
+* So it doesn't slow the page, the video only starts downloading after everything else on the page has finished loading, and it pauses when scrolled out of view. Visitors with "reduce motion" or data saver turned on get a play button instead.
+* It hides itself after January 2, 2027. To remove it for good, delete everything between the two comments, the `.holiday-video` style lines and the `/holiday/` folder.
