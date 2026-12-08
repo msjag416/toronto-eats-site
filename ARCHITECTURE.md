@@ -150,12 +150,3 @@ JoAnne's standing rule: every food photo on the homepage has to match the others
 * Wilbur's, Scaddabush and North of Brooklyn were corrected this way on Dec 6, 2026. Later that day JoAnne asked for every homepage photo to be corrected, so The Dixon, Mango Tree, Reservoir Lounge and Starfish Point were done too (venue photos get a lighter touch that keeps their mood lighting).
 * Every photo on the homepage gets matched. Nightlife and venue photos (stage lights, bars) get a lighter touch: brighten and clean them up, but keep their mood lighting.
 * After replacing a photo, delete its copies in `thumbs/` and `hero/` and run the builder, so the small copies get remade from the new photo.
-
-## Holiday banner (Dec 8, 2026)
-
-* The homepage shows a 20-second Santa video right under the Local Guide line, above "Latest reviews". It plays on its own with no sound and loops. The caption under it is "Santa's verdict: 5 stars for the cookies."
-* The video ends with the words "Happy Holidays" in the bottom-left corner (added to the video file itself).
-* The files are in `/holiday/`: `santa-cookie-banner.mp4` (the video, 720p, no sound) and `santa-cookie-banner.webp` (the still picture shown while the video loads).
-* In `index.html` the banner sits between the `<!-- HOLIDAY-BANNER:START -->` and `<!-- HOLIDAY-BANNER:END -->` comments. Its three style rules (`.home .holiday-banner`, `.hb-video`, `.hb-cap`) are in the `home-dec2026` style block.
-* It hides itself after January 2, 2027. To remove it for good, delete everything between the two comments, the three style rules and the `/holiday/` folder.
-* Visitors who have "reduce motion" turned on get the still picture with a play button instead of autoplay.
