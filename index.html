@@ -476,7 +476,7 @@
                visitor taps or clicks, so if blocked it starts on their first tap.
                The button mutes or unmutes, and the choice is remembered. */
             var a = document.getElementById('hvBells'), btn = document.getElementById('hvSound');
-            a.volume = 0.2;
+            a.volume = 0.1;
             var muted = false;
             try { muted = localStorage.getItem('teBellsMuted') === '1'; } catch (e) {}
             function show() {
