@@ -454,23 +454,25 @@
                 if (w < 600) return '480';
                 return px <= 1500 ? '720' : '1080';
             }
-            /* If the browser blocks autoplay (e.g. iPhone Low Power Mode), start the
-               video on the visitor's first tap, scroll or key press anywhere. */
-            var kick = ['pointerdown', 'touchstart', 'keydown', 'scroll', 'wheel'];
-            function kickPlay() {
-                kick.forEach(function (n) { window.removeEventListener(n, kickPlay, true); });
-                v.muted = true; v.play().catch(function () {});
-            }
+            /* If the browser blocks autoplay (e.g. iPhone Low Power Mode), keep trying
+               on every tap, click, scroll or key press until the video is playing.
+               iPhones only allow it on a finished tap (touchend/click), so we never
+               give up after the first touch. */
+            var kick = ['touchend', 'click', 'pointerup', 'keydown', 'pointerdown', 'touchstart', 'scroll', 'wheel'];
+            function kickPlay() { if (v.paused) { v.muted = true; v.play().catch(function () {}); } }
+            function stopKick() { kick.forEach(function (n) { window.removeEventListener(n, kickPlay, true); }); }
+            kick.forEach(function (n) { window.addEventListener(n, kickPlay, { capture: true, passive: true }); });
+            v.addEventListener('playing', stopKick);
             function start() {
                 if (v.getAttribute('src')) return;
                 v.preload = 'auto';
                 v.src = '/holiday/santa-' + pick() + '.mp4';
-                var p = v.play();
-                if (p && p.catch) p.catch(function () {
-                    kick.forEach(function (n) { window.addEventListener(n, kickPlay, { capture: true, passive: true }); });
-                });
+                v.play().catch(function () {});
             }
             start();
+            v.addEventListener('canplay', function () { if (v.paused) v.play().catch(function () {}); });
+            /* Coming back with the Back button or to the tab: start it again. */
+            window.addEventListener('pageshow', function () { v.muted = true; v.play().catch(function () {}); });
 
             /* Sleigh bells: tries to play on arrival. Browsers block sound until the
                visitor taps or clicks, so if blocked it starts on their first tap.
@@ -487,11 +489,13 @@
             }
             a.addEventListener('play', show); a.addEventListener('pause', show);
             function save(m) { muted = m; try { localStorage.setItem('teBellsMuted', m ? '1' : '0'); } catch (e) {} }
-            var events = ['pointerdown', 'keydown', 'touchstart'];
+            var events = ['touchend', 'click', 'pointerup', 'keydown', 'pointerdown', 'touchstart'];
             function unlock(e) {
                 if (e.target && e.target.closest && e.target.closest('#hvSound')) return;
-                events.forEach(function (n) { document.removeEventListener(n, unlock, true); });
-                if (!muted) a.play().catch(function () {});
+                if (muted || !a.paused) return;
+                a.play().then(function () {
+                    events.forEach(function (n) { document.removeEventListener(n, unlock, true); });
+                }).catch(function () {});
             }
             if (!muted) {
                 a.play().catch(function () {
@@ -504,7 +508,7 @@
             var wasOn = false;
             document.addEventListener('visibilitychange', function () {
                 if (document.hidden) { wasOn = !a.paused; a.pause(); }
-                else if (wasOn && !muted) { a.play().catch(function () {}); }
+                else { v.play().catch(function () {}); if (wasOn && !muted) { a.play().catch(function () {}); } }
             });
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver(function (e) {
