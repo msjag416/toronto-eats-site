@@ -345,7 +345,9 @@
     .home .hero-h { font-size: clamp(40px, 8vw, 112px); margin: 8px 0 16px; }
 
     /* Google Local Guide proof and link, right under the headline */
-    .home .holiday-video { margin: 32px auto 8px; max-width: 960px; }
+    .home .holiday-video { margin: 32px auto 8px; max-width: 960px; position: relative; }
+    .home .holiday-video .hv-sound { position: absolute; top: 12px; right: 12px; z-index: 2; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: rgba(255, 255, 255, .92); color: var(--ink, #1b1b1b); font: 600 15px/1 system-ui, sans-serif; cursor: pointer; box-shadow: 0 4px 14px rgba(20, 24, 40, .2); }
+    .home .holiday-video .hv-sound:hover { background: #fff; }
     .home .holiday-video figcaption { margin-top: 14px; text-align: center; font: 600 clamp(17px, 2vw, 21px)/1.3 var(--serif); color: var(--ink); }
     .home .holiday-video .hv-rating { color: var(--accent, #E8590C); }
     .home .holiday-video video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 16px; background: #10182b; box-shadow: 0 14px 36px rgba(20, 24, 40, .16); }
@@ -433,7 +435,9 @@
 
         <!-- HOLIDAY-VIDEO:START (Dec 2026. Hides itself after Jan 2, 2027. To remove it for good, delete from here to HOLIDAY-VIDEO:END, the .holiday-video style lines and the /holiday/ folder.) -->
         <figure class="holiday-video" id="holidayVideo">
-            <video muted loop playsinline preload="none" width="1920" height="1080" poster="/holiday/santa-poster.webp" aria-label="Santa steps out of a snowy Toronto condo with a plate of cookies and flies off in his sleigh while a golden retriever keeps one cookie. Happy Holidays."></video>
+            <button type="button" class="hv-sound" id="hvSound" aria-pressed="false">🔇 Sound off</button>
+            <audio id="hvBells" src="/holiday/sleigh-bells.mp3" loop preload="none"></audio>
+            <video muted autoplay loop playsinline preload="none" width="1920" height="1080" poster="/holiday/santa-poster.webp" aria-label="Santa steps out of a snowy Toronto condo with a plate of cookies and flies off in his sleigh while a golden retriever keeps one cookie. Happy Holidays."></video>
             <figcaption>Santa gives the cookies a <span class="hv-rating">5/5</span></figcaption>
         </figure>
         <script>
@@ -455,8 +459,42 @@
                 if (still) { v.controls = true; return; }
                 var p = v.play(); if (p && p.catch) p.catch(function () { v.controls = true; });
             }
-            function whenIdle() { (window.requestIdleCallback || function (f) { setTimeout(f, 200); })(start); }
-            if (document.readyState === 'complete') whenIdle(); else window.addEventListener('load', whenIdle);
+            start();
+
+            /* Sleigh bells: tries to play on arrival. Browsers block sound until the
+               visitor taps or clicks, so if blocked it starts on their first tap.
+               The button mutes or unmutes, and the choice is remembered. */
+            var a = document.getElementById('hvBells'), btn = document.getElementById('hvSound');
+            a.volume = 0.5;
+            var muted = false;
+            try { muted = localStorage.getItem('teBellsMuted') === '1'; } catch (e) {}
+            function show() {
+                var on = !a.paused;
+                btn.textContent = on ? '🔊 Sound on' : '🔇 Sound off';
+                btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+                btn.setAttribute('aria-label', on ? 'Mute the sleigh bells' : 'Play the sleigh bells');
+            }
+            a.addEventListener('play', show); a.addEventListener('pause', show);
+            function save(m) { muted = m; try { localStorage.setItem('teBellsMuted', m ? '1' : '0'); } catch (e) {} }
+            var events = ['pointerdown', 'keydown', 'touchstart'];
+            function unlock(e) {
+                if (e.target && e.target.closest && e.target.closest('#hvSound')) return;
+                events.forEach(function (n) { document.removeEventListener(n, unlock, true); });
+                if (!muted) a.play().catch(function () {});
+            }
+            if (!muted) {
+                a.play().catch(function () {
+                    events.forEach(function (n) { document.addEventListener(n, unlock, true); });
+                });
+            }
+            btn.addEventListener('click', function () {
+                if (a.paused) { save(false); a.play().catch(function () {}); } else { save(true); a.pause(); }
+            });
+            var wasOn = false;
+            document.addEventListener('visibilitychange', function () {
+                if (document.hidden) { wasOn = !a.paused; a.pause(); }
+                else if (wasOn && !muted) { a.play().catch(function () {}); }
+            });
             if ('IntersectionObserver' in window) {
                 new IntersectionObserver(function (e) {
                     if (!v.getAttribute('src') || still) return;
