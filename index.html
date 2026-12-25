@@ -134,6 +134,35 @@
           "@type": "Review",
           "itemReviewed": {
             "@type": "Restaurant",
+            "name": "Stack'd Deli Kitchen",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "93 Front St E",
+              "addressLocality": "Toronto",
+              "addressRegion": "ON",
+              "postalCode": "M5E 1C4",
+              "addressCountry": "CA"
+            },
+            "image": "https://torontoeatsandreviews.com/stackd-deli-kitchen-st-lawrence-market-toronto.jpg"
+          },
+          "reviewRating": {
+            "@type": "Rating",
+            "ratingValue": "5",
+            "bestRating": "5"
+          },
+          "author": {
+            "@id": "https://torontoeatsandreviews.com/#person"
+          },
+          "publisher": {
+            "@id": "https://torontoeatsandreviews.com/#organization"
+          },
+          "datePublished": "2026-12-23",
+          "reviewBody": "Visited Stack’d Deli Kitchen in Toronto’s St. Lawrence Market on December 23rd, 2026. We spied these sandwiches being made as we were walking through the market and simply had to have them. I mean, who doesn’t love a good grilled sandwich? We had the sliced turkey sandwich with their special sauce and an equally delicious pulled pork sandwich with its own special sauce. Generous portions of meat, melted cheese, delicious sauces, and beautifully grilled, golden-brown bread with crispy edges. Both sandwiches were decadent, flavourful, and worth every single bite. Stack’d certainly knows how to turn a humble grilled sandwich into something worth making a trip to the market for. Calories well spent! Run, don’t walk, to Stack’d Deli Kitchen for these sandwiches. Highly recommended."
+        },
+        {
+          "@type": "Review",
+          "itemReviewed": {
+            "@type": "Restaurant",
             "name": "Mozy's Charcoal",
             "address": {
               "@type": "PostalAddress",
@@ -298,34 +327,6 @@
           },
           "datePublished": "2026-09-20",
           "reviewBody": "I went to Reservoir Lounge for my birthday dinner and live entertainment on Sunday, September 20th, and it turned out to be a great choice for a Sunday night. The fish cakes were excellent; as my friend put it, you could \"taste the sea,\" in the best possible way. We also ordered the pizza with everything on it, the last one on the menu, and it was so fresh and delicious that we ordered a second one. The lychee martinis were okay but not a highlight. The star of the evening was Xavier Solis, an amazingly charismatic singer who performed old-school soul and pop hits and even serenaded me with Happy Birthday. The room feels like an old speakeasy, with a low ceiling, red lighting, a small stage, and plenty of room to dance. I highly recommend it for dinner, live music, and the option to get up and dance."
-        },
-        {
-          "@type": "Review",
-          "itemReviewed": {
-            "@type": "BarOrPub",
-            "name": "Mango Tree Bar & Restaurant",
-            "address": {
-              "@type": "PostalAddress",
-              "streetAddress": "518 Shedden Rd",
-              "addressLocality": "George Town",
-              "addressRegion": "Grand Cayman",
-              "addressCountry": "KY"
-            },
-            "image": "https://torontoeatsandreviews.com/mango-tree-george-town-karaoke.jpg"
-          },
-          "reviewRating": {
-            "@type": "Rating",
-            "ratingValue": "5",
-            "bestRating": "5"
-          },
-          "author": {
-            "@id": "https://torontoeatsandreviews.com/#person"
-          },
-          "publisher": {
-            "@id": "https://torontoeatsandreviews.com/#organization"
-          },
-          "datePublished": "2026-09-10",
-          "reviewBody": "We got to Mango Tree around 8pm on Thursday, September 10th for karaoke and grabbed seats right beside the DJ booth, which turns into the dance floor later in the night. Getting there early meant I could get on the mic before the crowd built up. Within an hour the place filled up fast, with singers taking turns and a bachelorette party in colorful wigs cranking the energy even higher. We ordered the fried chicken with rice and peas around 9pm and both were fresh, hot, and well seasoned. If you're in Grand Cayman on a Thursday night, Mango Tree should be on your list. Come early for a seat, stay for dinner, and watch the night get progressively more entertaining."
         }
       ]
     }
@@ -378,9 +379,15 @@
     .home .verdicts .foot { flex-wrap: wrap; }
     .home .verdicts .foot > * { white-space: nowrap; }
     .home .hand-note { font: 800 var(--text-heading)/1.1 var(--serif); letter-spacing: -0.02em; }
+    .home .verdicts .body > p br { display: none; }
     @media (min-width: 961px) {
+        .home .verdicts .card:first-child .body > p br { display: inline; }
         .home .verdicts .card:first-child .thumb { flex: 1 1 auto; min-height: 0; }
         .home .verdicts .card:first-child .thumb img { aspect-ratio: auto; flex: 1 1 auto; min-height: 380px; height: auto; }
+        /* A two-photo picture (class "pair") in the big first card shows whole, with more of the review under it */
+        .home .verdicts .card:first-child .thumb:has(.pair) { flex: 0 0 auto; }
+        .home .verdicts .card:first-child .thumb img.pair { aspect-ratio: 5 / 4; flex: none; min-height: 0; }
+        .home .verdicts .card:first-child .thumb:has(.pair) + .body p { display: block; -webkit-line-clamp: none; overflow: visible; }
         .home .verdicts .card:nth-child(6) .thumb img, .home .verdicts .card:nth-child(7) .thumb img { aspect-ratio: auto; flex: 1; min-height: 0; height: 100%; }
         .home .verdicts .card:nth-child(6) .cap, .home .verdicts .card:nth-child(7) .cap { padding: 10px 16px 14px; }
     }
@@ -428,7 +435,7 @@
         <div class="hero-proof">
             <a class="hp-guide" href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener">
                 <img src="/local-guide-star.png" width="56" height="56" alt="Google Local Guide star">
-                <span><b>Level 7 Google Local Guide</b><span class="hp-stats">361 written reviews · 9.1M+ views on Google Maps</span></span>
+                <span><b>Level 7 Google Local Guide</b><span class="hp-stats">362 written reviews · 9.1M+ views on Google Maps</span></span>
             </a>
             <a class="btn hp-btn" href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener">Read my Google reviews →</a>
         </div>
@@ -529,16 +536,45 @@
                     <p class="sub">My newest visits, each rated out of 5.</p>
                 </div>
                 <div class="meta">
-                    7 of 361<br>
+                    7 of 362<br>
                     <a href="archive.html">More Reviews →</a>
                 </div>
             </div>
 
             <div class="verdicts">
 
-                <!-- Mozy's Charcoal -->
+                <!-- Stack'd Deli Kitchen -->
                 <article class="card">
                     <div class="card-num" aria-hidden="true">01</div>
+                    <div class="thumb">
+                        <div class="tl">IMG_3900</div>
+                        <img class="pair" src="stackd-deli-kitchen-st-lawrence-market-toronto.jpg" alt="Grilled sliced turkey sandwich and grilled pulled pork sandwich with melted cheese from Stack'd Deli Kitchen, St. Lawrence Market, Toronto" width="1500" height="993" loading="lazy">
+                        <div class="cap">Turkey &amp; pulled pork sandwiches · Stack'd Deli Kitchen</div>
+                    </div>
+                    <div class="body">
+                        <div class="head">
+                            <span class="pill">Restaurants</span>
+                            <span>Dec 23, 2026</span>
+                            <span>· St. Lawrence Market</span>
+                        </div>
+                        <h3>Stack'd Deli Kitchen</h3>
+                        <div class="where">93 Front St E · Toronto</div>
+                        <div class="scorebar" aria-label="Rated 5 out of 5">
+                            <span class="score-n">5</span>
+                            <span class="score-out">/ 5.0</span>
+                            <span class="score-label">Editor's Pick</span>
+                        </div>
+                        <p>Visited Stack’d Deli Kitchen in Toronto’s St. Lawrence Market on December 23rd, 2026.<br><br> We spied these sandwiches being made as we were walking through the market and simply had to have them. I mean, who doesn’t love a good grilled sandwich?<br><br> We had the sliced turkey sandwich with their special sauce and an equally delicious pulled pork sandwich with its own special sauce. Generous portions of meat, melted cheese, delicious sauces, and beautifully grilled, golden-brown bread with crispy edges.<br><br> Both sandwiches were decadent, flavourful, and worth every single bite. Stack’d certainly knows how to turn a humble grilled sandwich into something worth making a trip to the market for.<br><br> Calories well spent!<br><br> Run, don’t walk, to Stack’d Deli Kitchen for these sandwiches. Highly recommended.</p>
+                        <div class="foot">
+                            <span>Filed 12·23 · MsJAG</span>
+                            <a href="archive.html">Read verdict →</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Mozy's Charcoal -->
+                <article class="card">
+                    <div class="card-num" aria-hidden="true">02</div>
                     <div class="thumb">
                         <div class="tl">IMG_1204MOZY</div>
                         <img src="mozys-charcoal-liberty-village-toronto.jpg" alt="Charcoal-grilled chicken with steak-cut fries, smoked labneh with black sesame, sumac onions and a grilled pepper in a takeout box from Mozy's Charcoal, Atlantic Avenue, Liberty Village, Toronto" width="1200" height="900" loading="lazy">
@@ -567,7 +603,7 @@
 
                 <!-- Wilbur's Taco Shop -->
                 <article class="card">
-                    <div class="card-num" aria-hidden="true">02</div>
+                    <div class="card-num" aria-hidden="true">03</div>
                     <span class="hand-note" aria-hidden="true">a couple of blocks from home!</span>
                     <div class="thumb">
                         <div class="tl">IMG_5B8381E0</div>
@@ -597,7 +633,7 @@
 
                 <!-- Scaddabush -->
                 <article class="card r-low">
-                    <div class="card-num" aria-hidden="true">03</div>
+                    <div class="card-num" aria-hidden="true">04</div>
                     <div class="thumb">
                         <div class="tl">IMG_3302</div>
                         <img src="scaddabush-front-street-toronto.jpg" alt="Spaghetti with a half-pound meatball, basil and parmesan at Scaddabush Italian Kitchen &amp; Bar, Front Street West, Toronto" width="900" height="1200" loading="lazy">
@@ -626,7 +662,7 @@
 
                 <!-- North of Brooklyn Pizzeria -->
                 <article class="card">
-                    <div class="card-num" aria-hidden="true">04</div>
+                    <div class="card-num" aria-hidden="true">05</div>
                     <div class="thumb">
                         <div class="tl">IMG_36365884</div>
                         <img src="north-of-brooklyn-pizzeria-toronto.jpg" alt="18-inch Sausage and Fennel pizza with charred crust in an open box from North of Brooklyn Pizzeria, Queen Street West, Toronto" width="1086" height="1086" loading="lazy">
@@ -655,7 +691,7 @@
 
                 <!-- Matt's Burger Lab -->
                 <article class="card">
-                    <div class="card-num" aria-hidden="true">05</div>
+                    <div class="card-num" aria-hidden="true">06</div>
                     <div class="thumb">
                         <div class="tl">IMG_7B2C5AF1</div>
                         <img src="matts-burger-lab-toronto.jpg" alt="Two double smash burgers with fries and dipping sauces at Matt's Burger Lab, Queen Street West, Toronto" width="1200" height="900" loading="lazy">
@@ -684,7 +720,7 @@
 
                 <!-- Reservoir Lounge -->
                 <article class="card">
-                    <div class="card-num" aria-hidden="true">06</div>
+                    <div class="card-num" aria-hidden="true">07</div>
                     <div class="thumb">
                         <div class="tl">IMG_2630</div>
                         <img src="reservoir-lounge-toronto.jpg" alt="Live R&amp;B band with Xavier Solis on the small stage under red lighting at Reservoir Lounge, Toronto" width="1200" height="900" loading="lazy">
@@ -706,35 +742,6 @@
                         <p>I went to Reservoir Lounge for my birthday dinner and live entertainment on Sunday, September 20th, and it turned out to be a great choice for a Sunday night. The fish cakes were excellent; as my friend put it, you could &quot;taste the sea,&quot; in the best possible way. We also ordered the pizza with everything on it, the last one on the menu, and it was so fresh and delicious that we ordered a second one. The lychee martinis were okay but not a highlight. The star of the evening was Xavier Solis, an amazingly charismatic singer who performed old-school soul and pop hits and even serenaded me with Happy Birthday. The room feels like an old speakeasy, with a low ceiling, red lighting, a small stage, and plenty of room to dance. I highly recommend it for dinner, live music, and the option to get up and dance.</p>
                         <div class="foot">
                             <span>Filed 09·20 · MsJAG</span>
-                            <a href="archive.html">Read verdict →</a>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- Mango Tree -->
-                <article class="card">
-                    <div class="card-num" aria-hidden="true">07</div>
-                    <div class="thumb">
-                        <div class="tl">IMG_9488</div>
-                        <img src="mango-tree-george-town-karaoke.jpg" alt="Thursday karaoke crowd at Mango Tree Bar and Restaurant, George Town" width="1135" height="607" loading="lazy">
-                        <div class="cap">Thursday karaoke · Mango Tree</div>
-                    </div>
-                    <div class="body">
-                        <div class="head">
-                            <span class="pill">Travel</span>
-                            <span>Sep 10, 2026</span>
-                            <span>· George Town</span>
-                        </div>
-                        <h3>Mango Tree Bar &amp; Restaurant</h3>
-                        <div class="where">518 Shedden Rd · George Town</div>
-                        <div class="scorebar" aria-label="Rated 5 out of 5">
-                            <span class="score-n">5</span>
-                            <span class="score-out">/ 5.0</span>
-                            <span class="score-label">Editor's Pick</span>
-                        </div>
-                        <p>We got to Mango Tree around 8pm on Thursday, September 10th for karaoke and grabbed seats right beside the DJ booth, which turns into the dance floor later in the night. Getting there early meant I could get on the mic before the crowd built up. Within an hour the place filled up fast, with singers taking turns and a bachelorette party in colorful wigs cranking the energy even higher. We ordered the fried chicken with rice and peas around 9pm and both were fresh, hot, and well seasoned. If you're in Grand Cayman on a Thursday night, Mango Tree should be on your list. Come early for a seat, stay for dinner, and watch the night get progressively more entertaining.</p>
-                        <div class="foot">
-                            <span>Filed 09·10 · MsJAG</span>
                             <a href="archive.html">Read verdict →</a>
                         </div>
                     </div>
@@ -809,7 +816,7 @@
             </a>
             <a href="https://maps.app.goo.gl/w3JyVs56oL8oc73r7" target="_blank" rel="noopener" class="stat">
                 <div class="big">L7</div>
-                <div class="side"><strong>Google Local Guide</strong><br>361 published reviews</div>
+                <div class="side"><strong>Google Local Guide</strong><br>362 published reviews</div>
             </a>
         </section>
 
