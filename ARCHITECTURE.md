@@ -93,7 +93,7 @@ You can also run the builder yourself with `python build_review_pages.py`.
 
 * The big headline is `<h1 class="hero-h">Where to eat in <span class="hero-city">Toronto.</span></h1>` with the keyword sentence under it in `.hero-sub`.
 * The 7 newest reviews show in a grid of mixed sizes: card 1 big on the left, cards 2 to 5 small, cards 6 and 7 wide. The order is the page order, so adding a new card at the top keeps working as before.
-* A handwritten note can sit on any card: `<span class="hand-note" aria-hidden="true">your note</span>` right after the card's `card-num`. Wilbur's has one now.
+* A handwritten note can sit on any card: `<span class="hand-note" aria-hidden="true">your note</span>` right after the card's `card-num`. None are in use now (Wilbur's was removed Dec 25, 2026).
 * The 9.1M+ and 736 numbers count up when they scroll into view (small script near the copyright year).
 
 ## Site clean-up (Dec 2, 2026)
