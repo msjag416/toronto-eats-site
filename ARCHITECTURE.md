@@ -153,6 +153,8 @@ JoAnne's standing rule: every food photo on the homepage has to match the others
 
 ## Holiday video (Dec 8, 2026)
 
+* **Taken down Dec 25, 2026.** The video, caption, bells button and their style lines are out of `index.html`. The files are still in `/holiday/` but no page uses them. The notes below describe how it worked; the code is in the git history just before this change.
+
 * JoAnne's Santa video plays on the homepage under the Local Guide line and above "Latest reviews", with the caption "Santa gives the cookies a 5/5". It plays on its own, with no sound, on a loop.
 * It sits between the `<!-- HOLIDAY-VIDEO:START -->` and `<!-- HOLIDAY-VIDEO:END -->` comments in `index.html`. Its style lines start with `.home .holiday-video` in the `home-dec2026` style block.
 * Files in `/holiday/`: `santa-480.mp4` (phones, 1.5 MB), `santa-720.mp4` (most computers, 2.9 MB), `santa-1080.mp4` (sharp screens, 5.3 MB) and `santa-poster.webp` (the still shown until the video starts). Her original file was 24 MB.
